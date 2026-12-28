@@ -167,6 +167,13 @@
                 <button onclick="selectCategory('farm')" id="cat-farm" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-emerald-50 border border-emerald-200">
                     <span>🚜</span> Hewan Ternak <span id="badge-farm" class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-md text-[11px]">11</span>
                 </button>
+                <button onclick="selectCategory('bodyparts')" id="cat-bodyparts" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-violet-50 border border-violet-200">
+    <span>🧍</span> Body Parts <span id="badge-bodyparts" class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded-md text-[11px]">18</span>
+</button>
+
+<button onclick="selectCategory('family')" id="cat-family" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-pink-50 border border-pink-200">
+    <span>👨‍👩‍👧</span> Family Members <span id="badge-family" class="bg-pink-100 text-pink-700 px-1.5 py-0.5 rounded-md text-[11px]">9</span>
+</button>
             </div>
         </div>
 
@@ -426,12 +433,16 @@
 
     <script>
         // ==================== 1. KONSTANTA & DATA 35 HEWAN ====================
-        const CATEGORY_META = {
-            all:  { label: 'Semua Hewan',  icon: '🐾', color: 'bg-ocean-500', text: 'text-ocean-700', light: 'bg-ocean-100' },
-            sea:  { label: 'Hewan Laut',   icon: '🌊', color: 'bg-sky-500',   text: 'text-sky-700',   light: 'bg-sky-100' },
-            wild: { label: 'Hewan Liar',   icon: '🦁', color: 'bg-amber-500', text: 'text-amber-700', light: 'bg-amber-100' },
-            farm: { label: 'Hewan Ternak', icon: '🚜', color: 'bg-emerald-500', text: 'text-emerald-700', light: 'bg-emerald-100' }
-        };
+       
+const CATEGORY_META = {
+    all:       { label: 'Semua Kosakata', icon: '📚', color: 'bg-ocean-500', text: 'text-ocean-700', light: 'bg-ocean-100' },
+    sea:       { label: 'Hewan Laut', icon: '🌊', color: 'bg-sky-500', text: 'text-sky-700', light: 'bg-sky-100' },
+    wild:      { label: 'Hewan Liar', icon: '🦁', color: 'bg-amber-500', text: 'text-amber-700', light: 'bg-amber-100' },
+    farm:      { label: 'Hewan Ternak', icon: '🚜', color: 'bg-emerald-500', text: 'text-emerald-700', light: 'bg-emerald-100' },
+    bodyparts: { label: 'Body Parts', icon: '🧍', color: 'bg-violet-500', text: 'text-violet-700', light: 'bg-violet-100' },
+    family:    { label: 'Family Members', icon: '👨‍👩‍👧', color: 'bg-pink-500', text: 'text-pink-700', light: 'bg-pink-100' }
+};
+
 
         const DEFAULT_VOCAB = [
             // --- SEA ANIMALS (12) ---
@@ -473,7 +484,39 @@
             { id: 'farm-8',  cat: 'farm', en: 'Camel',   ind: 'Unta',         emoji: '🐪', clue: 'Has a hump and lives in hot dry places.' },
             { id: 'farm-9',  cat: 'farm', en: 'Turkey',  ind: 'Kalkun',       emoji: '🦃', clue: 'Large bird with a big fan of tail feathers.' },
             { id: 'farm-10', cat: 'farm', en: 'Goat',    ind: 'Kambing',      emoji: '🐐', clue: 'Loves eating green leaves and climbing rocks.' },
-            { id: 'farm-11', cat: 'farm', en: 'Cow',     ind: 'Sapi',         emoji: '🐄', clue: 'Gives us fresh milk and says moo.' }
+            { id: 'farm-11', cat: 'farm', en: 'Cow',     ind: 'Sapi',         emoji: '🐄', clue: 'Gives us fresh milk and says moo.' },
+            
+            // --- BODY PARTS (18) ---
+            { id: 'body-1', cat: 'bodyparts', en: 'Arm', ind: 'Lengan', emoji: '💪', clue: 'The part of your body between your shoulder and hand.' },
+            { id: 'body-2', cat: 'bodyparts', en: 'Chest', ind: 'Dada', emoji: '🫁', clue: 'The front part of your upper body.' },
+            { id: 'body-3', cat: 'bodyparts', en: 'Ear', ind: 'Telinga', emoji: '👂', clue: 'You use this to hear sounds.' },
+            { id: 'body-4', cat: 'bodyparts', en: 'Eye', ind: 'Mata', emoji: '👁️', clue: 'You use these to see.' },
+            { id: 'body-5', cat: 'bodyparts', en: 'Eyebrow', ind: 'Alis', emoji: '🤨', clue: 'Hair above your eyes.' },
+            { id: 'body-6', cat: 'bodyparts', en: 'Finger', ind: 'Jari tangan', emoji: '☝️', clue: 'One of the five parts at the end of your hand.' },
+            { id: 'body-7', cat: 'bodyparts', en: 'Foot', ind: 'Kaki', emoji: '🦶', clue: 'The part you stand and walk on.' },
+            { id: 'body-8', cat: 'bodyparts', en: 'Hair', ind: 'Rambut', emoji: '💇', clue: 'It grows on your head.' },
+            { id: 'body-9', cat: 'bodyparts', en: 'Hand', ind: 'Tangan', emoji: '✋', clue: 'You use this to hold things.' },
+            { id: 'body-10', cat: 'bodyparts', en: 'Head', ind: 'Kepala', emoji: '🙂', clue: 'The top part of your body.' },
+            { id: 'body-11', cat: 'bodyparts', en: 'Leg', ind: 'Tungkai', emoji: '🦵', clue: 'You use these to walk and run.' },
+            { id: 'body-12', cat: 'bodyparts', en: 'Lip', ind: 'Bibir', emoji: '👄', clue: 'The soft edges around your mouth.' },
+            { id: 'body-13', cat: 'bodyparts', en: 'Mouth', ind: 'Mulut', emoji: '👄', clue: 'You use this to speak and eat.' },
+            { id: 'body-14', cat: 'bodyparts', en: 'Neck', ind: 'Leher', emoji: '🧣', clue: 'It connects your head to your body.' },
+            { id: 'body-15', cat: 'bodyparts', en: 'Nose', ind: 'Hidung', emoji: '👃', clue: 'You use this to smell.' },
+            { id: 'body-16', cat: 'bodyparts', en: 'Stomach', ind: 'Perut', emoji: '🫃', clue: 'The front area of your belly.' },
+            { id: 'body-17', cat: 'bodyparts', en: 'Tongue', ind: 'Lidah', emoji: '👅', clue: 'You use this to taste food.' },
+            { id: 'body-18', cat: 'bodyparts', en: 'Tooth', ind: 'Gigi', emoji: '🦷', clue: 'You use this to bite and chew.' },
+
+            // --- FAMILY MEMBERS (9) ---
+            { id: 'family-1', cat: 'family', en: 'Aunt', ind: 'Bibi', emoji: '👩', clue: 'Your mother or father’s sister.' },
+            { id: 'family-2', cat: 'family', en: 'Baby', ind: 'Bayi', emoji: '👶', clue: 'A very young child.' },
+            { id: 'family-3', cat: 'family', en: 'Brother', ind: 'Saudara laki-laki', emoji: '👦', clue: 'A boy or man who has the same parent as you.' },
+            { id: 'family-4', cat: 'family', en: 'Father', ind: 'Ayah', emoji: '👨', clue: 'Your male parent.' },
+            { id: 'family-5', cat: 'family', en: 'Grandfather', ind: 'Kakek', emoji: '👴', clue: 'The father of your mother or father.' },
+            { id: 'family-6', cat: 'family', en: 'Grandmother', ind: 'Nenek', emoji: '👵', clue: 'The mother of your mother or father.' },
+            { id: 'family-7', cat: 'family', en: 'Mother', ind: 'Ibu', emoji: '👩', clue: 'Your female parent.' },
+            { id: 'family-8', cat: 'family', en: 'Sister', ind: 'Saudara perempuan', emoji: '👧', clue: 'A girl or woman who has the same parent as you.' },
+            { id: 'family-9', cat: 'family', en: 'Uncle', ind: 'Paman', emoji: '👨', clue: 'Your mother or father’s brother.' }
+
         ];
 
         // SVG khusus agar hewan tanpa emoji umum (Stingray) tetap tampak imut
@@ -524,11 +567,13 @@
         }
 
         function updateCategoryBadges() {
-            document.getElementById('badge-all').textContent = allVocab.length;
-            document.getElementById('badge-sea').textContent = allVocab.filter(i => i.cat === 'sea').length;
-            document.getElementById('badge-wild').textContent = allVocab.filter(i => i.cat === 'wild').length;
-            document.getElementById('badge-farm').textContent = allVocab.filter(i => i.cat === 'farm').length;
-        }
+    document.getElementById('badge-all').textContent = allVocab.length;
+    document.getElementById('badge-sea').textContent = allVocab.filter(i => i.cat === 'sea').length;
+    document.getElementById('badge-wild').textContent = allVocab.filter(i => i.cat === 'wild').length;
+    document.getElementById('badge-farm').textContent = allVocab.filter(i => i.cat === 'farm').length;
+    document.getElementById('badge-bodyparts').textContent = allVocab.filter(i => i.cat === 'bodyparts').length;
+    document.getElementById('badge-family').textContent = allVocab.filter(i => i.cat === 'family').length;
+}
 
         // Helper render visual (Gambar Upload > SVG Khusus > Emoji)
          
@@ -539,11 +584,15 @@ function getIconHTML(item, sizeClass = "text-7xl", imgClass = "w-28 h-28") {
     }
 
     // Menghubungkan nama kategori dengan folder GitHub
-    const folders = {
-        sea: "sea",
-        wild: "wild",
-        farm: "livestock"
-    };
+    
+const folders = {
+    sea: "sea",
+    wild: "wild",
+    farm: "livestock",
+    bodyparts: "bodyparts",
+    family: "family"
+};
+
 
     const folder = folders[item.cat];
 
@@ -663,7 +712,9 @@ function getIconHTML(item, sizeClass = "text-7xl", imgClass = "w-28 h-28") {
                 all: 'bg-ocean-500 border-ocean-700',
                 sea: 'bg-sky-500 border-sky-700',
                 wild: 'bg-amber-500 border-amber-700',
-                farm: 'bg-emerald-500 border-emerald-700'
+                farm: 'bg-emerald-500 border-emerald-700',
+                bodyparts: 'bg-violet-500 border-violet-700',
+                family: 'bg-pink-500 border-pink-700'
             }[cat];
             activeCatBtn.className = `cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 ${activeBg} text-white shadow-sm border-b-2`;
 
