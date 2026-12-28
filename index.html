@@ -156,7 +156,7 @@
             <div class="flex items-center justify-center gap-2 flex-wrap cat-scroll">
                 <span class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mr-1 hidden sm:inline">Kategori:</span>
                 <button onclick="selectCategory('all')" id="cat-all" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-ocean-500 text-white shadow-sm border-b-2 border-ocean-700">
-                    <span>🐾</span> Semua Hewan <span id="badge-all" class="bg-white/25 px-1.5 py-0.5 rounded-md text-[11px]">35</span>
+                    <span>🐾</span> Semua <span id="badge-all" class="bg-white/25 px-1.5 py-0.5 rounded-md text-[11px]">35</span>
                 </button>
                 <button onclick="selectCategory('sea')" id="cat-sea" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-sky-50 border border-sky-200">
                     <span>🌊</span> Hewan Laut <span id="badge-sea" class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-md text-[11px]">12</span>
@@ -203,7 +203,7 @@
             <section id="view-flashcard" class="tab-view block">
                 <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-5">
                     <div class="flex items-center gap-2">
-                        <span id="fc-cat-label" class="bg-teal-100 text-teal-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-bold">🐾 Semua Hewan</span>
+                        <span id="fc-cat-label" class="bg-teal-100 text-teal-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-bold">🐾 Semua </span>
                         <div class="bg-ocean-50 px-3 py-1 rounded-xl border border-ocean-200">
                             <span class="text-xs sm:text-sm font-bold text-ocean-700">Kartu: <span id="fc-counter">1 / 35</span></span>
                         </div>
@@ -974,7 +974,7 @@ const folders = {
             wheelItems = getFilteredVocab();
             wheelAngle = 0;
             drawWheel();
-            showToast("🎡 Semua hewan di kategori ini dikembalikan ke roda!");
+            showToast("🎡 Semua di kategori ini dikembalikan ke roda!");
         }
 
         function drawWheel() {
@@ -1147,7 +1147,7 @@ const folders = {
             }
 
             const q = quizQuestions[quizIndex];
-            // Buat 3 pengecoh dari kategori sama atau semua hewan jika kurang
+            // Buat 3 pengecoh dari kategori sama atau semua jika kurang
             const sourcePool = getFilteredVocab().length >= 4 ? getFilteredVocab() : allVocab;
             const others = sourcePool.filter(i => i.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
             const options = [q, ...others].sort(() => Math.random() - 0.5);
