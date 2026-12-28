@@ -531,15 +531,52 @@
         }
 
         // Helper render visual (Gambar Upload > SVG Khusus > Emoji)
-        function getIconHTML(item, sizeClass = "text-7xl", imgClass = "w-28 h-28") {
-            if (item.customImg) {
-                return `<img src="${item.customImg}" alt="${item.en}" class="${imgClass} object-contain mx-auto rounded-xl">`;
-            }
-            if (CUSTOM_SVGS[item.en]) {
-                return `<div class="${imgClass} mx-auto flex items-center justify-center">${CUSTOM_SVGS[item.en]}</div>`;
-            }
-            return `<span class="${sizeClass} select-none leading-none">${item.emoji || '🐾'}</span>`;
-        }
+         
+function getIconHTML(item, sizeClass = "text-7xl", imgClass = "w-28 h-28") {
+    // Gambar yang diunggah pengguna tetap diprioritaskan
+    if (item.customImg) {
+        return `<img src="${item.customImg}" alt="${item.en}" class="${imgClass} object-contain mx-auto rounded-xl">`;
+    }
+
+    // Menghubungkan nama kategori dengan folder GitHub
+    const folders = {
+        sea: "sea",
+        wild: "wild",
+        farm: "livestock"
+    };
+
+    const folder = folders[item.cat];
+
+    if (folder) {
+        const filename = item.en.toLowerCase().trim().replace(/\s+/g, "-") + ".png";
+        const imagePath = `images/${folder}/${filename}`;
+
+        const fallback = CUSTOM_SVGS[item.en]
+            ? `<div class="${imgClass} mx-auto flex items-center justify-center" style="display:none">${CUSTOM_SVGS[item.en]}</div>`
+            : `<span class="${sizeClass} select-none leading-none" style="display:none">${item.emoji || '🐾'}</span>`;
+
+        const fallbackDisplay = CUSTOM_SVGS[item.en] ? "flex" : "inline-block";
+
+        return `
+            <div class="${imgClass} mx-auto flex items-center justify-center">
+                <img
+                    src="${imagePath}"
+                    alt="${item.en}"
+                    class="w-full h-full object-contain mx-auto rounded-xl"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='${fallbackDisplay}'"
+                >
+                ${fallback}
+            </div>
+        `;
+    }
+
+    if (CUSTOM_SVGS[item.en]) {
+        return `<div class="${imgClass} mx-auto flex items-center justify-center">${CUSTOM_SVGS[item.en]}</div>`;
+    }
+
+    return `<span class="${sizeClass} select-none leading-none">${item.emoji || '🐾'}</span>`;
+}
+
 
         // ==================== 2. AUDIO (TTS & WEB AUDIO API) ====================
         function speakText(text) {
