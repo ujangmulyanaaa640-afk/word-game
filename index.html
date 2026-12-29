@@ -662,28 +662,36 @@ const CATEGORY_META = {
     document.getElementById('badge-fruits').textContent = allVocab.filter(i => i.cat === 'fruits').length;
 }
 
-        // Helper render visual (Gambar Upload > SVG Khusus > Emoji)
-         
+       
+// Helper render visual (Gambar Upload > SVG Khusus > Emoji)
+
 function getIconHTML(item, sizeClass = "text-7xl", imgClass = "w-28 h-28") {
-    // Gambar yang diunggah pengguna tetap diprioritaskan
+
+    // Gambar upload pengguna tetap diprioritaskan
     if (item.customImg) {
-        return `<img src="${item.customImg}" alt="${item.en}" class="${imgClass} object-contain mx-auto rounded-xl">`;
+        return `
+            <img
+                src="${item.customImg}"
+                alt="${item.en}"
+                class="${imgClass} object-contain mx-auto rounded-xl"
+                loading="lazy"
+                decoding="async"
+            >
+        `;
     }
 
-    // Menghubungkan nama kategori dengan folder GitHub
-    
-const folders = {
-    sea: "sea",
-    wild: "wild",
-    farm: "livestock",
-    bodyparts: "bodyparts",
-    family: "family",
-    numbers1: "numbers 1-10",
-    numbers2: "numbers 11-20",
-    vegetables: "vegetables",
-    fruits: "fruits"
-};
-
+    // Menghubungkan kategori dengan folder gambar
+    const folders = {
+        sea: "sea",
+        wild: "wild",
+        farm: "livestock",
+        bodyparts: "bodyparts",
+        family: "family",
+        numbers1: "numbers 1-10",
+        numbers2: "numbers 11-20",
+        vegetables: "vegetables",
+        fruits: "fruits"
+    };
 
     const folder = folders[item.cat];
 
@@ -703,6 +711,8 @@ const folders = {
                     src="${imagePath}"
                     alt="${item.en}"
                     class="w-full h-full object-contain mx-auto rounded-xl"
+                    loading="lazy"
+                    decoding="async"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='${fallbackDisplay}'"
                 >
                 ${fallback}
@@ -710,11 +720,21 @@ const folders = {
         `;
     }
 
+    // Fallback SVG khusus
     if (CUSTOM_SVGS[item.en]) {
-        return `<div class="${imgClass} mx-auto flex items-center justify-center">${CUSTOM_SVGS[item.en]}</div>`;
+        return `
+            <div class="${imgClass} mx-auto flex items-center justify-center">
+                ${CUSTOM_SVGS[item.en]}
+            </div>
+        `;
     }
 
-    return `<span class="${sizeClass} select-none leading-none">${item.emoji || '🐾'}</span>`;
+    // Fallback emoji
+    return `
+        <span class="${sizeClass} select-none leading-none">
+            ${item.emoji || '🐾'}
+        </span>
+    `;
 }
 
 
