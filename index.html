@@ -964,8 +964,8 @@ function getIconHTML(item, sizeClass = "text-7xl", imgClass = "w-28 h-28") {
             muSelectedRight = null;
 
             const pool = getFilteredVocab().sort(() => Math.random() - 0.5);
-            // Ambil 6–8 pasangan acak per ronde
-            const pairCount = Math.min(8, pool.length);
+            // Ambil 4 pasangan acak per ronde
+            const pairCount = Math.min(4, pool.length);
             const roundItems = pool.slice(0, pairCount);
             muTotalPairs = roundItems.length;
 
