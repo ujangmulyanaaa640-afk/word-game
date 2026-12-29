@@ -168,12 +168,31 @@
                     <span>🚜</span> Livestock <span id="badge-farm" class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-md text-[11px]">11</span>
                 </button>
                 <button onclick="selectCategory('bodyparts')" id="cat-bodyparts" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-violet-50 border border-violet-200">
-    <span>🧍</span> Body Parts <span id="badge-bodyparts" class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded-md text-[11px]">18</span>
-</button>
-
-<button onclick="selectCategory('family')" id="cat-family" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-pink-50 border border-pink-200">
-    <span>👨‍👩‍👧</span> Family Members <span id="badge-family" class="bg-pink-100 text-pink-700 px-1.5 py-0.5 rounded-md text-[11px]">9</span>
-</button>
+                    <span>🧍</span> Body Parts <span id="badge-bodyparts" class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded-md text-[11px]">18</span>
+                </button>
+                
+                <button onclick="selectCategory('family')" id="cat-family" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-pink-50 border border-pink-200">
+                    <span>👨‍👩‍👧</span> Family Members <span id="badge-family" class="bg-pink-100 text-pink-700 px-1.5 py-0.5 rounded-md text-[11px]">9</span>
+                </button>
+                
+                <button onclick="selectCategory('numbers1')" id="cat-numbers1" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-cyan-50 border border-cyan-200">
+                    <span>🔢</span> Numbers 1–10 <span id="badge-numbers1" class="bg-cyan-100 text-cyan-700 px-1.5 py-0.5 rounded-md text-[11px]">10</span>
+                </button>
+                
+                
+                <button onclick="selectCategory('numbers2')" id="cat-numbers2" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-indigo-50 border border-indigo-200">
+                    <span>🔟</span> Numbers 11–20 <span id="badge-numbers2" class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded-md text-[11px]">10</span>
+                </button>
+                
+            
+                <button onclick="selectCategory('vegetables')" id="cat-vegetables" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-lime-50 border border-lime-200">
+                    <span>🥦</span> Vegetables <span id="badge-vegetables" class="bg-lime-100 text-lime-700 px-1.5 py-0.5 rounded-md text-[11px]">15</span>
+                </button>
+                
+                
+                <button onclick="selectCategory('fruits')" id="cat-fruits" class="cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 bg-white text-slate-700 hover:bg-rose-50 border border-rose-200">
+                    <span>🍎</span> Fruits <span id="badge-fruits" class="bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded-md text-[11px]">15</span>
+                </button>
             </div>
         </div>
 
@@ -521,8 +540,66 @@ const CATEGORY_META = {
             { id: 'family-6', cat: 'family', en: 'Grandmother', ind: 'Nenek', emoji: '👵', clue: 'The mother of your mother or father.' },
             { id: 'family-7', cat: 'family', en: 'Mother', ind: 'Ibu', emoji: '👩', clue: 'Your female parent.' },
             { id: 'family-8', cat: 'family', en: 'Sister', ind: 'Saudara perempuan', emoji: '👧', clue: 'A girl or woman who has the same parent as you.' },
-            { id: 'family-9', cat: 'family', en: 'Uncle', ind: 'Paman', emoji: '👨', clue: 'Your mother or father’s brother.' }
-
+            { id: 'family-9', cat: 'family', en: 'Uncle', ind: 'Paman', emoji: '👨', clue: 'Your mother or father’s brother.' },
+            
+             // --- NUMBERS 1-10 (10) ---
+            { id: 'number-1', cat: 'numbers1', en: 'One', ind: 'Satu', emoji: '1️⃣', clue: 'The first number.' },
+            { id: 'number-2', cat: 'numbers1', en: 'Two', ind: 'Dua', emoji: '2️⃣', clue: 'One plus one.' },
+            { id: 'number-3', cat: 'numbers1', en: 'Three', ind: 'Tiga', emoji: '3️⃣', clue: 'Two plus one.' },
+            { id: 'number-4', cat: 'numbers1', en: 'Four', ind: 'Empat', emoji: '4️⃣', clue: 'One less than five.' },
+            { id: 'number-5', cat: 'numbers1', en: 'Five', ind: 'Lima', emoji: '5️⃣', clue: 'Half of ten.' },
+            { id: 'number-6', cat: 'numbers1', en: 'Six', ind: 'Enam', emoji: '6️⃣', clue: 'Five plus one.' },
+            { id: 'number-7', cat: 'numbers1', en: 'Seven', ind: 'Tujuh', emoji: '7️⃣', clue: 'One less than eight.' },
+            { id: 'number-8', cat: 'numbers1', en: 'Eight', ind: 'Delapan', emoji: '8️⃣', clue: 'Four plus four.' },
+            { id: 'number-9', cat: 'numbers1', en: 'Nine', ind: 'Sembilan', emoji: '9️⃣', clue: 'One less than ten.' },
+            { id: 'number-10', cat: 'numbers1', en: 'Ten', ind: 'Sepuluh', emoji: '🔟', clue: 'Two times five.' },
+        
+            // --- NUMBERS 11-20 (10) ---
+            { id: 'number-11', cat: 'numbers2', en: 'Eleven', ind: 'Sebelas', emoji: '🔢', clue: 'Ten plus one.' },
+            { id: 'number-12', cat: 'numbers2', en: 'Twelve', ind: 'Dua belas', emoji: '🔢', clue: 'Ten plus two.' },
+            { id: 'number-13', cat: 'numbers2', en: 'Thirteen', ind: 'Tiga belas', emoji: '🔢', clue: 'Ten plus three.' },
+            { id: 'number-14', cat: 'numbers2', en: 'Fourteen', ind: 'Empat belas', emoji: '🔢', clue: 'Ten plus four.' },
+            { id: 'number-15', cat: 'numbers2', en: 'Fifteen', ind: 'Lima belas', emoji: '🔢', clue: 'Ten plus five.' },
+            { id: 'number-16', cat: 'numbers2', en: 'Sixteen', ind: 'Enam belas', emoji: '🔢', clue: 'Ten plus six.' },
+            { id: 'number-17', cat: 'numbers2', en: 'Seventeen', ind: 'Tujuh belas', emoji: '🔢', clue: 'Ten plus seven.' },
+            { id: 'number-18', cat: 'numbers2', en: 'Eighteen', ind: 'Delapan belas', emoji: '🔢', clue: 'Ten plus eight.' },
+            { id: 'number-19', cat: 'numbers2', en: 'Nineteen', ind: 'Sembilan belas', emoji: '🔢', clue: 'Ten plus nine.' },
+            { id: 'number-20', cat: 'numbers2', en: 'Twenty', ind: 'Dua puluh', emoji: '🔢', clue: 'Two groups of ten.' },
+        
+            // --- FRUITS (15) ---
+            { id: 'fruit-1', cat: 'fruits', en: 'Apple', ind: 'Apel', emoji: '🍎', clue: 'A round fruit that can be red or green.' },
+            { id: 'fruit-2', cat: 'fruits', en: 'Banana', ind: 'Pisang', emoji: '🍌', clue: 'A long yellow fruit.' },
+            { id: 'fruit-3', cat: 'fruits', en: 'Orange', ind: 'Jeruk', emoji: '🍊', clue: 'A round citrus fruit.' },
+            { id: 'fruit-4', cat: 'fruits', en: 'Mango', ind: 'Mangga', emoji: '🥭', clue: 'A sweet tropical fruit.' },
+            { id: 'fruit-5', cat: 'fruits', en: 'Grape', ind: 'Anggur', emoji: '🍇', clue: 'A small fruit that grows in bunches.' },
+            { id: 'fruit-6', cat: 'fruits', en: 'Watermelon', ind: 'Semangka', emoji: '🍉', clue: 'A large green fruit with juicy red flesh.' },
+            { id: 'fruit-7', cat: 'fruits', en: 'Pineapple', ind: 'Nanas', emoji: '🍍', clue: 'A tropical fruit with a spiky crown.' },
+            { id: 'fruit-8', cat: 'fruits', en: 'Strawberry', ind: 'Stroberi', emoji: '🍓', clue: 'A small red fruit with tiny seeds.' },
+            { id: 'fruit-9', cat: 'fruits', en: 'Papaya', ind: 'Pepaya', emoji: '🍈', clue: 'A tropical fruit with orange flesh.' },
+            { id: 'fruit-10', cat: 'fruits', en: 'Guava', ind: 'Jambu biji', emoji: '🍐', clue: 'A fruit that is often green outside.' },
+            { id: 'fruit-11', cat: 'fruits', en: 'Avocado', ind: 'Alpukat', emoji: '🥑', clue: 'A creamy green fruit with one large seed.' },
+            { id: 'fruit-12', cat: 'fruits', en: 'Coconut', ind: 'Kelapa', emoji: '🥥', clue: 'A tropical fruit with a hard shell.' },
+            { id: 'fruit-13', cat: 'fruits', en: 'Cherry', ind: 'Ceri', emoji: '🍒', clue: 'A small round red fruit.' },
+            { id: 'fruit-14', cat: 'fruits', en: 'Lemon', ind: 'Lemon', emoji: '🍋', clue: 'A yellow sour citrus fruit.' },
+            { id: 'fruit-15', cat: 'fruits', en: 'Pear', ind: 'Pir', emoji: '🍐', clue: 'A sweet fruit with a narrow top.' },
+        
+            // --- VEGETABLES (15) ---
+            { id: 'vegetable-1', cat: 'vegetables', en: 'Carrot', ind: 'Wortel', emoji: '🥕', clue: 'An orange root vegetable.' },
+            { id: 'vegetable-2', cat: 'vegetables', en: 'Potato', ind: 'Kentang', emoji: '🥔', clue: 'A vegetable often used to make fries.' },
+            { id: 'vegetable-3', cat: 'vegetables', en: 'Tomato', ind: 'Tomat', emoji: '🍅', clue: 'A red ingredient often used in salads.' },
+            { id: 'vegetable-4', cat: 'vegetables', en: 'Broccoli', ind: 'Brokoli', emoji: '🥦', clue: 'A green vegetable that looks like a tiny tree.' },
+            { id: 'vegetable-5', cat: 'vegetables', en: 'Corn', ind: 'Jagung', emoji: '🌽', clue: 'Yellow kernels grow on a cob.' },
+            { id: 'vegetable-6', cat: 'vegetables', en: 'Cucumber', ind: 'Mentimun', emoji: '🥒', clue: 'A long green vegetable with watery flesh.' },
+            { id: 'vegetable-7', cat: 'vegetables', en: 'Eggplant', ind: 'Terong', emoji: '🍆', clue: 'A purple vegetable with soft flesh.' },
+            { id: 'vegetable-8', cat: 'vegetables', en: 'Chili', ind: 'Cabai', emoji: '🌶️', clue: 'A spicy vegetable used in cooking.' },
+            { id: 'vegetable-9', cat: 'vegetables', en: 'Onion', ind: 'Bawang bombai', emoji: '🧅', clue: 'A vegetable that can make your eyes water.' },
+            { id: 'vegetable-10', cat: 'vegetables', en: 'Garlic', ind: 'Bawang putih', emoji: '🧄', clue: 'A small bulb used to add flavor to food.' },
+            { id: 'vegetable-11', cat: 'vegetables', en: 'Spinach', ind: 'Bayam', emoji: '🥬', clue: 'A leafy green vegetable.' },
+            { id: 'vegetable-12', cat: 'vegetables', en: 'Cabbage', ind: 'Kubis', emoji: '🥬', clue: 'A round vegetable with many layers of leaves.' },
+            { id: 'vegetable-13', cat: 'vegetables', en: 'Cauliflower', ind: 'Kembang kol', emoji: '🥦', clue: 'A white vegetable that looks like broccoli.' },
+            { id: 'vegetable-14', cat: 'vegetables', en: 'Pumpkin', ind: 'Labu', emoji: '🎃', clue: 'A large orange vegetable.' },
+            { id: 'vegetable-15', cat: 'vegetables', en: 'Lettuce', ind: 'Selada', emoji: '🥬', clue: 'A leafy vegetable often used in salads.' }
+        
         ];
 
         // SVG khusus agar hewan tanpa emoji umum (Stingray) tetap tampak imut
@@ -579,6 +656,10 @@ const CATEGORY_META = {
     document.getElementById('badge-farm').textContent = allVocab.filter(i => i.cat === 'farm').length;
     document.getElementById('badge-bodyparts').textContent = allVocab.filter(i => i.cat === 'bodyparts').length;
     document.getElementById('badge-family').textContent = allVocab.filter(i => i.cat === 'family').length;
+    document.getElementById('badge-numbers1').textContent = allVocab.filter(i => i.cat === 'numbers1').length;
+    document.getElementById('badge-numbers2').textContent = allVocab.filter(i => i.cat === 'numbers2').length;
+    document.getElementById('badge-vegetables').textContent = allVocab.filter(i => i.cat === 'vegetables').length;
+    document.getElementById('badge-fruits').textContent = allVocab.filter(i => i.cat === 'fruits').length;
 }
 
         // Helper render visual (Gambar Upload > SVG Khusus > Emoji)
@@ -596,7 +677,11 @@ const folders = {
     wild: "wild",
     farm: "livestock",
     bodyparts: "bodyparts",
-    family: "family"
+    family: "family",
+    numbers1: "numbers1",
+    numbers2: "numbers2",
+    vegetables: "vegetables",
+    fruits: "fruits"
 };
 
 
@@ -720,7 +805,11 @@ const folders = {
                 wild: 'bg-amber-500 border-amber-700',
                 farm: 'bg-emerald-500 border-emerald-700',
                 bodyparts: 'bg-violet-500 border-violet-700',
-                family: 'bg-pink-500 border-pink-700'
+                family: 'bg-pink-500 border-pink-700',
+                numbers1: 'bg-blue-500 border-blue-700',
+                numbers2: 'bg-indigo-500 border-indigo-700',
+                vegetables: 'bg-green-500 border-green-700',
+                fruits: 'bg-rose-500 border-rose-700'
             }[cat];
             activeCatBtn.className = `cat-btn btn-bounce px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 ${activeBg} text-white shadow-sm border-b-2`;
 
@@ -1353,7 +1442,7 @@ const folders = {
         function cancelEdit() {
             document.getElementById('vocab-form').reset();
             document.getElementById('edit-id').value = '';
-            document.getElementById('form-title').textContent = "➕ Tambah Hewan Baru";
+            document.getElementById('form-title').textContent = "➕ Tambah Hal Baru";
             document.getElementById('cancel-edit-btn').classList.add('hidden');
             document.getElementById('image-preview-box').classList.add('hidden');
             pendingImageBase64 = null;
